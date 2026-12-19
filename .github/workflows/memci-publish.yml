@@ -1,0 +1,25 @@
+name: memci publish
+
+# Runs in this repository's context, with a write token and the MemBrowse key,
+# and never runs code of the pull request.
+
+on:
+  workflow_run:
+    workflows: [memci]
+    types: [completed]
+
+permissions: read-all
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: michael-membrowse/memci/publish@membrowse-tokenless
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          membrowse-api-key: ${{ secrets.MEMBROWSE_API_KEY }}
+          upload-forks: ${{ vars.UPLOAD_FORKS || 'true' }}

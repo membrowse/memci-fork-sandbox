@@ -1,0 +1,6 @@
+[
+  {"name": "sandbox",
+   "build": "go build -o sandbox.elf .",
+   "elf": "sandbox.elf",
+   "membrowse": true}
+]
